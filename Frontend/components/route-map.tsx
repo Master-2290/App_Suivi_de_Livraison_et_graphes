@@ -16,11 +16,10 @@ interface RouteMapProps {
 
 // Fix for default marker icons in Leaflet with Next.js
 const depotIcon = L.divIcon({
-  html: `<div style="background-color: #ef4444; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+  html: `<div style="background-color: #ef4444; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); display: flex; items-center; justify-center; color: white; font-weight: bold; font-size: 12px;">D</div>`,
   className: "custom-marker",
   iconSize: [24, 24],
   iconAnchor: [12, 12],
-  popupAnchor: [0, -12],
 });
 
 const customerIcon = L.divIcon({
@@ -41,7 +40,7 @@ export function RouteMap({ route }: RouteMapProps) {
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
-    mapRef.current = L.map(mapContainerRef.current).setView([48.8566, 2.3522], 12);
+    mapRef.current = L.map(mapContainerRef.current).setView([-4.4419, 15.2663], 12);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:

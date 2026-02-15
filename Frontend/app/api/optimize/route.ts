@@ -260,9 +260,10 @@ export async function POST(request: Request) {
       total_savings_km: totalSavings > 0 ? totalSavings : 0,
       failed_addresses: failedAddresses.length > 0 ? failedAddresses : undefined,
     });
-  } catch {
+  } catch (error) {
+    console.error("Erreur API détaillée:", error); // Ajoute ceci pour voir l'erreur exacte
     return NextResponse.json(
-      { message: "Erreur lors du traitement de la requête" },
+      { message: "Erreur lors du traitement de la requête", detail: error instanceof Error ? error.message : "Erreur inconnue" },
       { status: 500 }
     );
   }
