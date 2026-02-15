@@ -1,7 +1,7 @@
 # Root ignore
 node_modules/
 .next/
-venv_suivi_livraison/
+venv/
 __pycache__/
 .env
 .env*
